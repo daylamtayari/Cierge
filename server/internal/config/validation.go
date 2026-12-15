@@ -120,9 +120,10 @@ func (c *Config) Validate() error {
 	}
 
 	// Cloud validation
-	if c.Cloud.Config == nil {
-		errs = append(errs, ValidationError{"cloud.config", "cloud configuration must be provided"})
-	} else if c.Cloud.Provider == "" {
+	// cloud.config may be empty or absent (an empty object decodes to a nil
+	// map): whether a provider needs any configuration is up to its own
+	// validator. The local provider needs none.
+	if c.Cloud.Provider == "" {
 		errs = append(errs, ValidationError{"cloud.provider", "cloud provider must be specified"})
 	} else {
 		availableCloudProviders := cloud.AvailableProviders()
