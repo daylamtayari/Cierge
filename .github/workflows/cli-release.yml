@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
         with:
-          go-version-file: cli/go.mod
+          go-version-file: go.work
       - name: "Extract Version"
         id: version
         run: echo "value=${GITHUB_REF_NAME#cli/}" >> $GITHUB_OUTPUT
