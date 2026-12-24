@@ -98,7 +98,7 @@ jobs:
           sha256sum cierge-* > SHA256SUMS
           md5sum cierge-* > MD5SUMS
       - name: "Create Release"
-        uses: softprops/action-gh-release@718ea10b132b3b2eba29c1007bb80653f286566b
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5
         with:
           body: ${{ steps.changelog.outputs.notes }}
           files: ./release/*
